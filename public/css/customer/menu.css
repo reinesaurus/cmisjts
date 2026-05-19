@@ -1,0 +1,129 @@
+/* =========================
+   Customer Bottom Navigation
+========================= */
+
+.customer-bottom-nav {
+    position: fixed;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 430px;
+    height: 80px;
+    background: linear-gradient(180deg, #6fa0ff 0%, #3f74f0 45%, #2459d6 100%);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    z-index: 50;
+    box-shadow: 0 -8px 18px rgba(17, 24, 39, 0.14);
+    overflow: hidden;
+    padding: 8px 10px 10px;
+}
+
+/* glossy highlight */
+.customer-bottom-nav::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0));
+    pointer-events: none;
+}
+
+/* strip bawah hitam */
+.customer-bottom-nav::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 6px;
+    background: #0b0b0b;
+    z-index: 1;
+}
+
+.customer-nav-item {
+    position: relative;
+    z-index: 2;
+    color: #eaf2ff;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-width: 0;
+    border-radius: 16px;
+    font-weight: 500;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.1s ease;
+}
+
+.customer-nav-icon {
+    font-size: 25px;
+    line-height: 1;
+}
+
+.customer-nav-item small {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1;
+}
+
+.customer-nav-item.active {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.13);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.30),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+        0 6px 14px rgba(15, 23, 42, 0.10);
+    overflow: hidden;
+}
+
+/* garis putih kecil di atas */
+.customer-nav-item.active::before {
+    content: "";
+    position: absolute;
+    top: 6px;
+    width: 34px;
+    height: 3px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 1px 4px rgba(255, 255, 255, 0.35);
+}
+
+/* garis tosca di bawah dalam frame */
+.customer-nav-item.active::after {
+    content: "";
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 2px;
+    height: 4px;
+    border-radius: 999px;
+    background: #0EA5A4;
+    box-shadow: 0 0 8px rgba(14, 165, 164, 0.65);
+}
+
+.customer-nav-item:hover {
+    color: #ffffff;
+}
+
+.customer-nav-item:active {
+    transform: translateY(1px);
+}
+
+/* =========================
+   Customer Menu Typography
+========================= */
+
+.customer-nav-item {
+    font-weight: 500;
+}
+
+.customer-nav-item small {
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.customer-nav-icon {
+    font-weight: 400;
+}

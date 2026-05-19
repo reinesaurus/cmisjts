@@ -1,0 +1,443 @@
+/* =========================
+   Global
+========================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --primary-blue: #316cf4;
+    --primary-blue-hover: #2459d6;
+    --primary-blue-dark: #2f63df;
+    --primary-gradient: linear-gradient(180deg,
+            #bdeaff 0%,
+            #6fb4fb 10%,
+            #3778f5 42%,
+            #2f63df 100%);
+
+    --bg-page: #f3f5f9;
+    --bg-white: #ffffff;
+
+    --text-dark: #1f2937;
+    --text-black: #111827;
+    --text-muted: #6b7280;
+
+    --border-color: #e5e7eb;
+    --success-bg: #dcfce7;
+    --success-border: #bbf7d0;
+    --success-text: #166534;
+    --error-bg: #fee2e2;
+    --error-border: #fecaca;
+    --error-text: #991b1b;
+}
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #111827;
+}
+
+/* =========================
+   Topbar
+========================= */
+
+.topbar {
+    height: 64px;
+    width: 100%;
+    background: var(--primary-gradient);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 28px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 20;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 17px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.logo-box {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+}
+
+.logo-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+/* =========================
+   Topbar Icons & User Menu
+========================= */
+
+.top-icons {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    color: #ffffff;
+}
+
+.notif-icon {
+    font-size: 20px;
+    cursor: pointer;
+    color: #ffffff;
+}
+
+.user-menu {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.user-menu-trigger {
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-size: 21px;
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+}
+
+.user-dropdown {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 38px;
+    width: 240px;
+    background: #ffffff;
+    color: #1f2937;
+    border-radius: 12px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+    padding: 16px;
+    z-index: 100;
+}
+
+.user-dropdown.active {
+    display: block;
+}
+
+.user-info {
+    text-align: center;
+    margin-bottom: 14px;
+}
+
+.user-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #eef4ff;
+    color: var(--primary-blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 8px;
+    font-size: 22px;
+}
+
+.user-info strong {
+    display: block;
+    font-size: 15px;
+    margin-bottom: 4px;
+    color: var(--text-black);
+}
+
+.user-info p {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+}
+
+.user-role {
+    font-size: 12px !important;
+    color: var(--primary-blue) !important;
+    font-weight: 600;
+}
+
+
+/* =========================
+   Main Layout
+========================= */
+
+.layout {
+    display: flex;
+    padding-top: 64px;
+    min-height: 100vh;
+}
+
+.content-area {
+    margin-left: 240px;
+    width: calc(100% - 240px);
+    padding: 28px;
+}
+
+.page-container {
+    width: 100%;
+    max-width: 1520px;
+    margin: 0 auto;
+}
+
+.page-title {
+    font-size: 26px;
+    color: var(--text-dark);
+    margin-bottom: 20px;
+}
+
+/* =========================
+   Sidebar
+========================= */
+.sidebar {
+    width: 240px;
+    background: #ffffff;
+    border-right: 1px solid #e5e7eb;
+    min-height: calc(100vh - 64px);
+    position: fixed;
+    top: 64px;
+    left: 0;
+    padding: 22px 16px;
+}
+
+/* =========================
+   Alerts
+========================= */
+
+.alert-success {
+    background: var(--success-bg);
+    border: 1px solid var(--success-border);
+    color: var(--success-text);
+    padding: 12px 14px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+}
+
+.alert-error {
+    background: var(--error-bg);
+    border: 1px solid var(--error-border);
+    color: var(--error-text);
+    padding: 12px 14px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+}
+
+
+/* =========================
+   Optional: General Buttons
+   Jika class ini dipakai di view internal
+========================= */
+
+.btn-primary,
+.btn-submit,
+.btn-add,
+.btn-edit,
+.btn-detail,
+.btn-export,
+button[type="submit"] {
+    background: var(--primary-blue);
+    color: #ffffff;
+    border: none;
+}
+
+.btn-primary:hover,
+.btn-submit:hover,
+.btn-add:hover,
+.btn-edit:hover,
+.btn-detail:hover,
+.btn-export:hover,
+button[type="submit"]:hover {
+    background: var(--primary-blue-hover);
+}
+
+
+/* =========================
+   Responsive
+========================= */
+
+@media (max-width: 900px) {
+    .sidebar {
+        width: 200px;
+    }
+
+    .content-area {
+        margin-left: 200px;
+        width: calc(100% - 200px);
+        padding: 20px;
+    }
+}
+
+/* =========================
+   Notification Dropdown
+========================= */
+
+.notification-menu {
+    position: relative;
+}
+
+.notif-icon {
+    font-size: 20px;
+    cursor: pointer;
+    color: #ffffff;
+}
+
+.notification-dropdown {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 38px;
+    width: 360px;
+    max-height: 420px;
+    background: #ffffff;
+    color: var(--text-dark);
+    border-radius: 12px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+    border: 1px solid #e5e7eb;
+    overflow: hidden;
+    z-index: 60;
+}
+
+.notification-dropdown.active {
+    display: block;
+}
+
+.notification-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px;
+    border-bottom: 1px solid #eef2f7;
+}
+
+.notification-header strong {
+    color: #111827;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.notification-header a {
+    color: var(--primary-blue);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.notification-header a:hover {
+    text-decoration: underline;
+}
+
+.notification-list {
+    max-height: 340px;
+    overflow-y: auto;
+}
+
+.notification-item {
+    display: block;
+    padding: 14px 16px;
+    border-bottom: 1px solid #eef2f7;
+    text-decoration: none;
+    background: #ffffff;
+    transition: background 0.2s ease;
+}
+
+.notification-item:hover {
+    background: #f8fafc;
+}
+
+.notification-item:last-child {
+    border-bottom: none;
+}
+
+.notification-item strong {
+    display: block;
+    color: #111827;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.notification-item p {
+    color: #4b5563;
+    font-size: 13px;
+    line-height: 1.4;
+    margin-bottom: 6px;
+}
+
+.notification-item span {
+    color: #9ca3af;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* =========================
+   Internal Typography Standard
+========================= */
+
+body,
+button,
+input,
+select,
+textarea {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.page-title,
+.card-title,
+.form-title,
+.detail-title {
+    font-weight: 600;
+    letter-spacing: 0;
+}
+
+.page-subtitle,
+.card-subtitle,
+.form-subtitle,
+.detail-value,
+.table td,
+input,
+select,
+textarea {
+    font-weight: 400;
+}
+
+.sidebar-link,
+.nav-link {
+    font-weight: 500;
+}
+
+.table th,
+.app-table th,
+.detail-label,
+.form-label,
+label,
+.btn-primary,
+.btn-secondary,
+.btn-soft,
+.btn-danger,
+.badge,
+.status-badge {
+    font-weight: 600;
+}
